@@ -1,9 +1,9 @@
 from fastapi import FastAPI
-app=FastAPI()
-@app.get("/health/")
+app = FastAPI()
+@app.get("/health")
 def get_health():
-    return{"status":"ok"}
+    return{"status" : "ok"}
 
 @app.get("/echo/{word}")
 def get_echo(word:str):
-    return{"word":len(word)}
+    return{"word" : word, "length" : len(word)}
